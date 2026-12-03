@@ -268,7 +268,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   .indie { margin-bottom: 20px; padding: 8px 12px; }
   .indie__heart { width: 24px; height: 22px; }
   .indie__text { font-size: 13px; }
-  .device--hero { width: 190px; top: 16px; margin-bottom: -64px; }
+  .device--hero { width: 164px; top: 16px; margin-bottom: -55px; }
   .app-store-badge { height: 44px; }
 }
 
@@ -287,10 +287,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 .device__screen { width: 100%; height: auto; display: block; }
 /* Flat, per the house rule of one shadow on the page. */
-.device--hero { width: 372px; top: 44px; margin-bottom: -176px; }
+.device--hero { width: 320px; top: 44px; margin-bottom: -150px; }
 .device--step { width: 100%; max-width: 260px; }
-@media (max-width: 900px) { .device--hero { width: 300px; top: 20px; margin-bottom: -116px; } }
-@media (max-width: 420px) { .device--hero { width: 256px; } }
+@media (max-width: 900px) { .device--hero { width: 260px; top: 20px; margin-bottom: -100px; } }
+@media (max-width: 420px) { .device--hero { width: 224px; } }
 
 /* ---------- Section header ---------- */
 .eyebrow {
@@ -305,7 +305,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   color: var(--c-off-black);
   margin: 0;
 }
-.display em { font-style: italic; }
+.display em { font-style: normal; } /* section titles stay upright (Josh, 3 Dec) */
 .lede {
   font-family: var(--ff-sans); font-weight: 400; font-size: 18px; line-height: 1.5;
   color: var(--c-dark-grey);

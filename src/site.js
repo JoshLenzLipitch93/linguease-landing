@@ -34,7 +34,7 @@ const WIDGET_THEMES = [
 const SAMPLE_WORDS = [
   { word: 'saudade',   trans: 'the ache of missing' },
   { word: 'cafuné',    trans: 'stroking someone\u2019s hair' },
-  { word: 'legal',     trans: 'cool' },
+  { word: 'borboleta', trans: 'butterfly' },
   { word: 'puxar',     trans: 'to pull' },
   { word: 'massa',     trans: 'awesome' },
   { word: 'maneiro',   trans: 'nice' },

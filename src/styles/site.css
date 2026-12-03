@@ -14,28 +14,35 @@
    - Terracotta is now accent + destructive only (it belongs to the gate).
    ====================================================================== */
 
-/* ---------- Fonts (same TTFs the iOS app ships) ---------- */
+/* ---------- Fonts (same faces the iOS app ships) ----------
+   woff2 first (Roboto trimmed to normal width + Latin letters: 68 KB, was
+   457 KB), TTF as fallback. font-display: block, not swap: text stays
+   hidden for the moment the fonts take to arrive instead of flashing up in
+   a fallback face first (Josh, 3 Dec). index.html preloads the two faces
+   the hero uses. */
 @font-face {
   font-family: "Instrument Serif";
-  src: url("../fonts/InstrumentSerif-Regular.ttf") format("truetype");
-  font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/InstrumentSerif-Regular.woff2") format("woff2"),
+       url("../fonts/InstrumentSerif-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: block;
 }
 @font-face {
   font-family: "Instrument Serif";
-  src: url("../fonts/InstrumentSerif-Italic.ttf") format("truetype");
-  font-weight: 400; font-style: italic; font-display: swap;
+  src: url("../fonts/InstrumentSerif-Italic.woff2") format("woff2"),
+       url("../fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  font-weight: 400; font-style: italic; font-display: block;
 }
 @font-face {
   font-family: "Roboto";
-  src: url("../fonts/Roboto-VariableFont_wdth_wght.ttf") format("truetype-variations"),
+  src: url("../fonts/Roboto-VariableFont_wdth_wght.woff2") format("woff2"),
        url("../fonts/Roboto-VariableFont_wdth_wght.ttf") format("truetype");
-  font-weight: 100 900; font-stretch: 75% 125%; font-style: normal; font-display: swap;
+  font-weight: 100 900; font-style: normal; font-display: block;
 }
 @font-face {
   font-family: "Roboto";
-  src: url("../fonts/Roboto-Italic-VariableFont_wdth_wght.ttf") format("truetype-variations"),
+  src: url("../fonts/Roboto-Italic-VariableFont_wdth_wght.woff2") format("woff2"),
        url("../fonts/Roboto-Italic-VariableFont_wdth_wght.ttf") format("truetype");
-  font-weight: 100 900; font-stretch: 75% 125%; font-style: italic; font-display: swap;
+  font-weight: 100 900; font-style: italic; font-display: block;
 }
 
 /* ---------- Tokens (mirrored from design system) ---------- */
@@ -268,7 +275,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   .indie { margin-bottom: 20px; padding: 8px 12px; }
   .indie__heart { width: 24px; height: 22px; }
   .indie__text { font-size: 13px; }
-  .device--hero { width: 164px; top: 16px; margin-bottom: -55px; }
+  .device--hero { width: 164px; }
   .app-store-badge { height: 44px; }
 }
 
@@ -287,10 +294,25 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 .device__screen { width: 100%; height: auto; display: block; }
 /* Flat, per the house rule of one shadow on the page. */
-.device--hero { width: 320px; top: 44px; margin-bottom: -150px; }
 .device--step { width: 100%; max-width: 260px; }
-@media (max-width: 900px) { .device--hero { width: 260px; top: 20px; margin-bottom: -100px; } }
-@media (max-width: 420px) { .device--hero { width: 224px; } }
+
+/* Hero fills the first screen and the whole phone sits inside it with room
+   around it (Josh, 3 Dec: it used to run off the foot of the hero). The phone
+   is sized from the viewport height so it always fits: 720x1528 video, so
+   width = available height x 0.4712. */
+.hero__inner { min-height: 100vh; min-height: 100svh; padding-bottom: 56px; }
+.hero__copy { padding-bottom: 0; }
+.device--hero { width: clamp(220px, calc((100svh - 230px) * 0.4712), 360px); }
+@media (max-width: 900px) {
+  .hero__inner { padding-bottom: 48px; }
+  .device--hero { width: 260px; }
+}
+@media (max-width: 420px) { .device--hero { width: 232px; } }
+/* Short landscape phones: the hero stays compact (comes after the rules above so it wins). */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero__inner { min-height: 0; padding-bottom: 24px; }
+  .device--hero { width: 164px; }
+}
 
 /* ---------- Section header ---------- */
 .eyebrow {

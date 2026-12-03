@@ -343,7 +343,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   gap: 28px;
   max-width: 1200px; margin: 0 auto;
 }
-}
 .card { margin: 0; min-width: 0; }
 .card__art {
   min-width: 0;
@@ -357,6 +356,11 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .card__art--center { display: flex; align-items: center; justify-content: center; }
 .card__art--bleed { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-bottom: 0; }
 .card__shot { width: 76%; height: auto; align-self: center; }
+/* Siri card: the phone sits at the foot of the card so Siri's orb shows; its
+   top runs off the card, and the spoken request floats over the lock screen. */
+.card__art--siri { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 28px; }
+.card__art--siri .card__shot { flex-shrink: 0; }
+.card__art--siri .siri-bubble { position: absolute; top: 28px; left: 28px; right: 28px; width: auto; z-index: 1; }
 .card__caption {
   font-family: var(--ff-serif); font-weight: 400; font-size: 28px;
   line-height: 1.15; color: var(--c-off-black);
@@ -378,14 +382,15 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   font-family: var(--ff-sans); font-size: 26px; font-weight: 400; line-height: 1;
 }
 
-/* Card 2 — nine flags, drawn rather than emoji so they survive off Apple */
+/* Card 2 — eleven flags (the app's 11 languages), drawn rather than emoji so they survive off Apple.
+   Four across, so 11 sits as 4 / 4 / 3 with the last row centred. */
 .flags {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex; flex-wrap: wrap; justify-content: center;
   gap: clamp(14px, 5%, 26px); place-items: center;
   width: 100%;
 }
 .flag {
-  display: block; width: 100%; max-width: 84px;
+  display: block; width: calc((100% - 3 * clamp(14px, 5%, 26px)) / 4); max-width: 72px;
   aspect-ratio: 1 / 1; height: auto;
   border-radius: 50%; overflow: hidden;
   box-shadow: 0 0 0 4px var(--c-light-yellow, #FFDCA9);
@@ -637,6 +642,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(67,68,70,0.12); }
   .card { flex: 0 0 min(78%, 300px); scroll-snap-align: start; }
   .card__art { height: 380px; padding: 22px; }
   .card__caption { font-size: 24px; text-align: left; }
+}
 
 @media (max-width: 860px) {
   .steps { grid-template-columns: 1fr; gap: 24px; }
@@ -653,3 +659,8 @@ a, button, summary { -webkit-tap-highlight-color: rgba(67,68,70,0.12); }
   .step__title { font-size: 21px; margin-bottom: 6px; }
   .step__body { font-size: 14px; }
 }
+
+/* Hero subtitle (3 Dec): sits close under the headline; centred with the copy on phones. */
+.hero__title + .hero__sub { margin-top: -10px; max-width: 500px; text-wrap: pretty; }
+@media (max-width: 900px) { .hero__sub { margin-left: auto; margin-right: auto; } }
+@media (orientation: landscape) and (max-height: 540px) { .hero__sub { font-size: 15px; margin: 0 0 16px; } }

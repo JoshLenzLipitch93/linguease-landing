@@ -667,3 +667,6 @@ a, button, summary { -webkit-tap-highlight-color: rgba(67,68,70,0.12); }
 
 /* How it works: keep the longer title from leaving one word on its own line. */
 #gate .display { text-wrap: balance; }
+
+/* Make the hidden attribute win over display rules (used to park the widget section). */
+[hidden] { display: none !important; }

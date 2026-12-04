@@ -670,3 +670,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(67,68,70,0.12); }
 
 /* Make the hidden attribute win over display rules (used to park the widget section). */
 [hidden] { display: none !important; }
+
+/* How it works heading: centred above the three steps. */
+#gate .section-head { margin-inline: auto; text-align: center; }
+#gate .section-head .lede { margin-inline: auto; }

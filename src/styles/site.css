@@ -674,3 +674,18 @@ a, button, summary { -webkit-tap-highlight-color: rgba(67,68,70,0.12); }
 /* How it works heading: centred above the three steps. */
 #gate .section-head { margin-inline: auto; text-align: center; }
 #gate .section-head .lede { margin-inline: auto; }
+
+/* Steps: captions centred under each phone, no numbers; a quiet arrow in the
+   gap between phones shows the order (desktop only, Josh 4 Dec). */
+.step__text { text-align: center; }
+.step { position: relative; container-type: inline-size; }
+.step:not(:last-child)::after {
+  content: ""; position: absolute; right: -40px; width: 32px; height: 16px;
+  top: calc(min(260px, 100cqw) * 1.064 - 8px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' fill='none' stroke='%23C4BEBB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h27M23 2l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (max-width: 860px) {
+  .step__text { text-align: left; }
+  .step { container-type: normal; }
+  .step:not(:last-child)::after { display: none; }
+}

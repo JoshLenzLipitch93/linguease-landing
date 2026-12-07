@@ -44,7 +44,9 @@ The campaign token is resolved in this order:
 Two details worth knowing:
 
 - Apple discards `ct` without an error if the provider token `pt` is missing, so the page logs a console warning when it is unset.
-- Every event also fires as a DOM `CustomEvent` (`linguease:appstore-badge`, `linguease:scrolled-75`). The page markup doesn't depend on the analytics provider, which is currently Umami (cookieless, so no consent banner).
+- Every event also fires as a DOM `CustomEvent` (`linguease:appstore-badge`, `linguease:scrolled-75`). The page markup doesn't depend on the analytics provider. Umami is wired but switched off (empty ID).
+- Visit analytics is HeyCatch (`src/heycatch.js`, loaded in the `<head>` of every page). It runs with `persistence: 'memory'` and `collectIp: false`, so the site stays cookie-free and needs no consent banner. Don't drop those two options without adding a banner and updating the privacy policy.
+- Single-character paths (`/a`-`/z`, `/0`-`/9`) are HeyCatch short links, set in `src/_redirects`. Don't use them for anything else.
 
 Both IDs sit in the `CONFIG` block at the top of `analytics.js`. `setup-analytics.sh` fills them in, checks the file still parses, then commits and deploys.
 

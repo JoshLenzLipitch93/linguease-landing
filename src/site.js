@@ -174,3 +174,15 @@ const SAMPLE_WORDS = [
     strip.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
   }, { threshold: 0 }).observe(strip);
 })();
+
+/* ---------- Blog link: show it once there's an article ---------- */
+// Asks this site (a Netlify function), never HeyCatch, so the visitor's
+// browser doesn't talk to a third party. Hidden while the blog is empty.
+(function showBlogLink() {
+  const links = document.querySelectorAll('[data-blog-link]');
+  if (!links.length) return;
+  fetch('/api/blog-count')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => { if (d && d.total > 0) links.forEach((a) => { a.hidden = false; }); })
+    .catch(() => {});
+})();

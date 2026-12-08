@@ -1,0 +1,12 @@
+{
+  "name": "linguease-landing",
+  "private": true,
+  "type": "module",
+  "description": "lingueaseapp.com: static site in src/, plus Netlify functions for the HeyCatch blog in netlify/functions/.",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "sanitize-html": "^2.18.2"
+  }
+}

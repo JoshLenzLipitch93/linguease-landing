@@ -1,6 +1,14 @@
 [build]
   publish = "src"
-  # Static site — no build step.
+  # Static site — no build step. Netlify still installs package.json (the
+  # sanitiser the blog functions use) and bundles netlify/functions/.
+
+# Blog (8 Dec 2026): /blog, /blog/{slug}, /sitemap.xml and /api/blog-count are
+# Netlify functions that read published articles from HeyCatch. They need the
+# HEYCATCH_API_KEY environment variable; without it /blog shows "No articles yet".
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 # ---------------------------------------------------------------------------
 # Clean URLs for the pages the live App Store listing links to.

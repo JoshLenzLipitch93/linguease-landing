@@ -71,3 +71,23 @@ Serves `src/` at http://127.0.0.1:4173 (set `$PORT` to change it). This server d
 ## Deploy
 
 Pushing to `main` deploys. Netlify publishes `src/` as it is.
+
+## Blog (HeyCatch, 8 Dec 2026)
+
+`/blog`, `/blog/{slug}`, `/sitemap.xml` and `/api/blog-count` are Netlify
+functions in `netlify/functions/` (shared code in `netlify/lib/heycatch.mjs`).
+They read published articles live from the HeyCatch API on Netlify's servers
+and render them in the same layout as `/support` (`src/styles/blog.css`).
+
+- Needs the `HEYCATCH_API_KEY` environment variable in Netlify (HeyCatch's
+  publishable, read-only blog key). Without it `/blog` shows "No articles yet".
+- Articles appear only when published in HeyCatch (manual publishing). Keep
+  "Publish automatically" off in HeyCatch.
+- Pages are cached on Netlify's CDN for 5 minutes; no redeploy needed for a
+  new article.
+- The homepage "Blog" link stays hidden until there's at least one article.
+- Visitors' browsers never call HeyCatch for the blog, so the privacy policy
+  is unchanged.
+- If the HeyCatch subscription ends: delete `netlify/functions/blog*.mjs`, the
+  `data-blog-link` in `index.html` and its block in `site.js`, and keep
+  `sitemap.mjs` minus the article lines (or swap it for a static sitemap).

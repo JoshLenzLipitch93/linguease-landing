@@ -60,6 +60,10 @@ After any deploy, all six of these should return 200:
 for p in "" privacy-policy privacy terms terms-of-use support; do printf "%-16s " "/$p"; curl -sS -o /dev/null -w "%{http_code}\n" -L "https://lingueaseapp.com/$p"; done
 ```
 
+## Search engines
+
+`src/robots.txt` allows everything and points to `src/sitemap.xml`, which lists the four public pages by their clean URLs. Add a line to the sitemap whenever a new page goes live (and update `lastmod` when a page changes meaningfully). The site is verified in Google Search Console and Bing Webmaster Tools by Josh; submit `https://lingueaseapp.com/sitemap.xml` there after adding pages.
+
 ## Run it locally
 
 ```bash

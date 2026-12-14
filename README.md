@@ -13,20 +13,15 @@ Plain HTML, CSS and two small scripts. No framework and no build step. Hosted on
 | `src/` | The site: one page, plus the privacy, terms and support pages the App Store listing links to. |
 | `src/site.js` | Rotates the example widget through the app's 24 colour themes, copied from `WidgetTheme.swift`. The tiles are drawn in CSS, not screenshots. |
 | `src/analytics.js` | Visit counting and App Store campaign attribution (below). |
-| `.claude/skills/linguease-design/` | The Linguease design system, packaged as a Claude Code skill. |
 | `netlify.toml`, `src/_redirects` | Routing, cache headers and short campaign paths. |
 
 ## Design system
 
-The brand lives in `.claude/skills/linguease-design/` so that anyone designing for Linguease, person or agent, works from the same source:
+The Linguease design system lives in the app repo, `~/Developer/linguease/design-tokens/` (`tokens.json` for colours and type, `brand/` for the logo, app icon and icon rules), with a design system page that mirrors it. Claude loads it through the `linguease-design` skill.
 
-- `colors_and_type.css`: every colour, type, spacing, radius and shadow token as CSS variables.
-- `fonts/`: the same Instrument Serif and Roboto files the iOS app ships.
-- `preview/`: one small card per token group, for checking the system at a glance.
-- `ui_kits/ios_app/`: the app's main screens rebuilt in React from the SwiftUI source.
-- `ui_kits/widget/`: all 24 widget themes at small, medium and large sizes.
+This site's stylesheet (`src/styles/site.css`) still sets its own values. Most match the tokens; moving it onto them is a separate change, checked page by page before it ships, since a push to `main` deploys.
 
-It also writes down the rules that are easy to break: British spelling, sentence case, one shadow in the whole system, and a 10px radius reserved for primary buttons.
+The old August design bundle that used to sit in `.claude/skills/linguease-design/` is kept at the tag `archive/old-design-skill-2026-08`.
 
 ## Attribution without an SDK
 
